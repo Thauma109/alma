@@ -1095,6 +1095,7 @@ func New(cfg Config) *Server {
 	}
 	if threadshttp.TitleEnabled() && s.Registry.Enabled(threadshttp.GroupTitle) {
 		ths.Titles = &threadshttp.Titles{Gen: &toolgen.Service{DB: s.DB, Net: &providers.Streamer{DB: s.DB, ResolveSystemProxy: s.systemProxy}}, Generic: herdr.IsGenericTurnTitle}
+		ths.MainThreadID = s.mainThreadForBots
 		s.titles = ths
 	}
 	s.afterTurn = &afterturn.Service{
